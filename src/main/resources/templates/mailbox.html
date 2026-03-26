@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page(${boxTitle}, ~{::content})}">
+<th:block th:fragment="content">
+    <div class="panel card">
+        <div class="split">
+            <div>
+                <h2 th:text="${boxTitle}">收件箱</h2>
+                <p class="hint">支持跨域收发、群组群发、撤回与搜索。</p>
+            </div>
+            <a class="button primary" th:href="@{/compose}">写邮件</a>
+        </div>
+
+        <div class="list" th:if="${!#lists.isEmpty(messages)}">
+            <a class="item" th:each="message : ${messages}" th:href="@{|/mail/${message.id}|}" style="text-decoration: none;">
+                <div class="split">
+                    <strong th:text="${message.subject}">主题</strong>
+                    <span class="badge" th:text="${message.recallStatus}">ACTIVE</span>
+                </div>
+                <span class="meta" th:text="${boxType.name() == 'INBOX' ? '来自 ' + message.fromEmail : '收件人 ' + message.recipientSummary}"></span>
+                <p class="hint" th:text="${#strings.abbreviate(message.content.body, 140)}">摘要</p>
+            </a>
+        </div>
+
+        <div th:if="${#lists.isEmpty(messages)}" class="empty">
+            这里还没有邮件。
+        </div>
+    </div>
+</th:block>
+</html>

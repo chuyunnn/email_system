@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('登录', ~{::content})}">
+<th:block th:fragment="content">
+    <div class="panel card" style="max-width: 520px; margin: 0 auto;">
+        <h2>登录邮箱</h2>
+        <p class="hint">使用当前域名下已注册的邮箱账号登录。</p>
+        <div th:if="${param.error}" class="flash error">用户名或密码错误。</div>
+        <div th:if="${param.logout}" class="flash success">你已退出登录。</div>
+        <form th:action="@{/login}" method="post">
+            <label>邮箱
+                <input type="email" name="username" placeholder="alice@mail1.local" required>
+            </label>
+            <label>密码
+                <input type="password" name="password" required>
+            </label>
+            <button type="submit" class="primary">登录</button>
+        </form>
+        <p class="hint">还没有账号？<a th:href="@{/register}">立即注册</a></p>
+    </div>
+</th:block>
+</html>

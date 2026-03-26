@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/mail_domain2?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+
+server:
+  port: 8082
+
+mail:
+  domain: mail2.local
+  peer-domain: mail1.local
+  peer-base-url: http://localhost:8081
+  relay-token: relay-secret-domain-1
+  storage-dir: ./data/mail2
+  storage:
+    master-key: VjU2QzFkM2hKcHd6NU1xYnBvV0R6YjB1cTNyRjN0ZjVrbzQ=
+
+search:
+  engine:
+    index-prefix: mail2_messages
+
+app:
+  ui:
+    title: Mail 2

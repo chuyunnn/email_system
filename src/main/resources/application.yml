@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: dual-domain-mail
+  thymeleaf:
+    cache: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 12MB
+  datasource:
+    url: jdbc:mysql://localhost:3306/mail_domain1?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8081
+
+mail:
+  domain: mail1.local
+  peer-domain: mail2.local
+  peer-base-url: http://localhost:8082
+  relay-token: relay-secret-domain-1
+  storage-dir: ./data/mail1
+  recall-window-minutes: 2
+  attachment:
+    max-size-bytes: 3145728
+    max-total-size-bytes: 6291456
+    max-width: 5000
+    max-height: 5000
+    allowed-types:
+      - image/jpeg
+      - image/png
+      - image/gif
+  storage:
+    master-key: 4vTsC48x6gQ8Y3ZJ2rjO6M1qJfI0dL1SgC6sB3nP9yQ=
+
+search:
+  engine:
+    base-url: http://localhost:9200
+    index-prefix: mail1_messages
+
+app:
+  ui:
+    title: Mail 1

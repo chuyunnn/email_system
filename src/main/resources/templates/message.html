@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('邮件详情', ~{::content})}">
+<th:block th:fragment="content">
+    <div class="grid cols-2">
+        <div class="panel card">
+            <div class="split">
+                <div>
+                    <h2 th:text="${message.subject}">邮件主题</h2>
+                    <p class="meta">
+                        发件人 <strong th:text="${message.fromEmail}">user@mail.local</strong>
+                    </p>
+                </div>
+                <span class="badge" th:text="${message.recallStatus}">ACTIVE</span>
+            </div>
+
+            <div class="item" th:if="${message.recalled}">
+                <strong>此邮件已撤回</strong>
+                <span class="hint">普通检索结果中不会继续展示已撤回的收件副本。</span>
+            </div>
+
+            <p class="meta">收件人：<span th:text="${message.recipientSummary}"></span></p>
+            <p th:text="${message.content.body}" style="white-space: pre-wrap;"></p>
+
+            <div th:if="${!#lists.isEmpty(message.attachments)}">
+                <h3>附件</h3>
+                <div class="list">
+                    <a class="item" th:each="attachment : ${message.attachments}" th:href="@{|/attachments/${attachment.id}|}">
+                        <strong th:text="${attachment.originalFilename}">image.png</strong>
+                        <span class="hint" th:text="${attachment.mimeType + ' · ' + attachment.size + ' bytes'}"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel card">
+            <h3>操作</h3>
+            <div class="row">
+                <form th:action="@{|/mail/${message.id}/reply|}" method="post">
+                    <button type="submit" class="primary">快捷回复</button>
+                </form>
+                <form th:if="${message.mailboxType.name() == 'SENT'}" th:action="@{|/mail/${message.id}/recall|}" method="post">
+                    <button type="submit">撤回邮件</button>
+                </form>
+            </div>
+
+            <div class="item">
+                <strong>发送状态</strong>
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>收件人</th>
+                        <th>状态</th>
+                        <th>备注</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="recipient : ${message.recipients}">
+                        <td th:text="${recipient.recipientEmail}">user@mail.local</td>
+                        <td th:text="${recipient.deliveryStatus}">DELIVERED</td>
+                        <td th:text="${recipient.errorMessage} ?: '-'">-</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</th:block>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('联系人群组', ~{::content})}">
+<th:block th:fragment="content">
+    <div class="grid cols-2">
+        <div class="panel card">
+            <h2>新建联系人群组</h2>
+            <form th:action="@{/groups}" th:object="${form}" method="post">
+                <label>群组名称
+                    <input type="text" th:field="*{name}" placeholder="项目组">
+                </label>
+                <label>成员邮箱
+                    <textarea th:field="*{members}" placeholder="alice@mail1.local, bob@mail2.local"></textarea>
+                </label>
+                <button type="submit" class="primary">保存群组</button>
+            </form>
+        </div>
+
+        <div class="panel card">
+            <h3>已有群组</h3>
+            <div class="list" th:if="${!#lists.isEmpty(groups)}">
+                <div class="item" th:each="group : ${groups}">
+                    <strong th:text="${group.name}">项目组</strong>
+                    <span class="hint">
+                        <span th:each="member, stat : ${group.members}" th:text="${member.email + (!stat.last ? ', ' : '')}"></span>
+                    </span>
+                </div>
+            </div>
+            <div class="empty" th:if="${#lists.isEmpty(groups)}">
+                还没有联系人群组。
+            </div>
+        </div>
+    </div>
+</th:block>
+</html>

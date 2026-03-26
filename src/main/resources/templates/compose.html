@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('写邮件', ~{::content})}">
+<th:block th:fragment="content">
+    <div class="grid cols-2">
+        <div class="panel card">
+            <h2>写邮件</h2>
+            <form th:action="@{/mail/send}" method="post" enctype="multipart/form-data" th:object="${form}">
+                <input type="hidden" th:field="*{draftId}">
+                <input type="hidden" th:field="*{replyToLogicalMessageId}">
+                <label>收件人
+                    <input type="text" th:field="*{toEmails}" placeholder="alice@mail1.local, bob@mail2.local">
+                </label>
+                <label>联系人群组
+                    <select th:field="*{groupIds}" multiple size="5">
+                        <option th:each="group : ${groups}" th:value="${group.id}" th:text="${group.name}"></option>
+                    </select>
+                </label>
+                <label>主题
+                    <input type="text" th:field="*{subject}" placeholder="输入主题">
+                </label>
+                <label>正文
+                    <textarea th:field="*{body}" placeholder="写下邮件内容"></textarea>
+                </label>
+                <label>图片附件
+                    <input type="file" name="attachments" multiple accept="image/png,image/jpeg,image/gif">
+                </label>
+                <div class="row">
+                    <button type="submit" class="primary">发送邮件</button>
+                    <button type="submit" class="button" formaction="/drafts/save">保存草稿</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="panel card">
+            <h3>使用提示</h3>
+            <div class="list">
+                <div class="item">
+                    <strong>群组群发</strong>
+                    <span class="hint">直接勾选联系人群组即可自动展开多个收件人。</span>
+                </div>
+                <div class="item">
+                    <strong>图片安全</strong>
+                    <span class="hint">只允许 JPG、PNG、GIF，系统会校验内容类型和尺寸后加密落盘。</span>
+                </div>
+                <div class="item">
+                    <strong>撤回规则</strong>
+                    <span class="hint">发送后 2 分钟内支持整封邮件撤回，本地和对端会同步状态。</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</th:block>
+</html>

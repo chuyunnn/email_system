@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('邮件搜索', ~{::content})}">
+<th:block th:fragment="content">
+    <div class="panel card">
+        <h2>邮件搜索</h2>
+        <form th:action="@{/search}" method="get">
+            <div class="row">
+                <label style="flex: 1 1 320px;">关键词
+                    <input type="text" name="q" th:value="${query}" placeholder="搜索主题、正文、收件人或附件名">
+                </label>
+                <label style="flex: 0 0 180px;">箱体
+                    <select name="box">
+                        <option value="INBOX" th:selected="${box.name() == 'INBOX'}">收件箱</option>
+                        <option value="SENT" th:selected="${box.name() == 'SENT'}">发件箱</option>
+                        <option value="DRAFT" th:selected="${box.name() == 'DRAFT'}">草稿箱</option>
+                    </select>
+                </label>
+                <button type="submit" class="primary">搜索</button>
+            </div>
+        </form>
+
+        <div class="list" th:if="${!#lists.isEmpty(results)}">
+            <a class="item" th:each="message : ${results}" th:href="@{|/mail/${message.id}|}" style="text-decoration: none;">
+                <strong th:text="${message.subject}">主题</strong>
+                <span class="meta" th:text="${message.fromEmail}">from@mail.local</span>
+                <p class="hint" th:text="${#strings.abbreviate(message.content.body, 120)}"></p>
+            </a>
+        </div>
+        <div class="empty" th:if="${#lists.isEmpty(results)}">
+            没有找到匹配邮件。模糊检索会同时搜索主题、正文、收件人与附件名。
+        </div>
+    </div>
+</th:block>
+</html>
